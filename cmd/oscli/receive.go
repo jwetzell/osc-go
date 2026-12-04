@@ -106,7 +106,7 @@ func handleTCPConnection(conn net.Conn, useSLIP bool, format string) {
 
 		oscPacket, err := osc.PacketFromBytes(buffer[0:bytesRead])
 		if err != nil {
-			slog.Default().Error("Error parsing OSC packet", "err", err)
+			slog.Default().Error("parsing OSC packet failed", "err", err)
 			return
 		}
 		handlePacket(oscPacket, format)
@@ -140,13 +140,13 @@ func listenUDP(netAddress string, format string) {
 
 	laddr, err := net.ResolveUDPAddr("udp4", netAddress)
 	if err != nil {
-		slog.Default().Error("Error resolving UDP address", "err", err)
+		slog.Default().Error("resolving UDP address failed", "err", err)
 		return
 	}
 
 	conn, err := net.ListenUDP("udp4", laddr)
 	if err != nil {
-		slog.Default().Error("Error listening on UDP", "err", err)
+		slog.Default().Error("listening on UDP failed", "err", err)
 		return
 	}
 
@@ -157,14 +157,14 @@ func listenUDP(netAddress string, format string) {
 		bytesRead, _, err := conn.ReadFromUDP(buffer)
 
 		if err != nil {
-			slog.Default().Error("Error reading from UDP", "err", err)
+			slog.Default().Error("reading from UDP failed", "err", err)
 			return
 		}
 
 		oscPacket, err := osc.PacketFromBytes(buffer[0:bytesRead])
 
 		if err != nil {
-			slog.Default().Error("Error parsing OSC packet", "err", err)
+			slog.Default().Error("parsing OSC packet failed", "err", err)
 			return
 		}
 		handlePacket(oscPacket, format)
@@ -174,7 +174,7 @@ func listenUDP(netAddress string, format string) {
 func listenTCP(netAddress string, useSLIP bool, format string) {
 	socket, err := net.Listen("tcp4", netAddress)
 	if err != nil {
-		slog.Default().Error("Error listening on TCP", "err", err)
+		slog.Default().Error("listening on TCP failed", "err", err)
 		return
 	}
 
@@ -183,7 +183,7 @@ func listenTCP(netAddress string, useSLIP bool, format string) {
 	for {
 		conn, err := socket.Accept()
 		if err != nil {
-			slog.Default().Error("Error accepting TCP connection", "err", err)
+			slog.Default().Error("accepting TCP connection failed", "err", err)
 			continue
 		}
 		go handleTCPConnection(conn, useSLIP, format)

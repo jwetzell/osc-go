@@ -26,6 +26,6 @@ func main() {
 	}
 
 	if err := cmd.Run(context.Background(), os.Args); err != nil {
-		slog.Default().Error("Error running command", "err", err)
+		slog.Default().Error("running command failed", "err", err)
 	}
 }

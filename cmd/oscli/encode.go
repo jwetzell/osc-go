@@ -67,14 +67,14 @@ func encodeMsg(address string, args []string, types []rune, useSLIP bool) error 
 
 		typedArg, err := osc.ArgFromStringAndType(arg, oscType)
 		if err != nil {
-			return fmt.Errorf("Error converting arg to typed arg: %w", err)
+			return fmt.Errorf("converting arg to typed arg failed: %w", err)
 		}
 		oscMessage.Args = append(oscMessage.Args, typedArg)
 	}
 
 	oscMessageBuffer, err := oscMessage.ToBytes()
 	if err != nil {
-		return fmt.Errorf("Error converting OSC message to bytes: %w", err)
+		return fmt.Errorf("converting OSC message to bytes failed: %w", err)
 	}
 
 	var outWriter io.Writer = os.Stdout
@@ -84,7 +84,7 @@ func encodeMsg(address string, args []string, types []rune, useSLIP bool) error 
 	}
 	_, err = outWriter.Write(oscMessageBuffer)
 	if err != nil {
-		return fmt.Errorf("Error writing OSC message to stdout: %w", err)
+		return fmt.Errorf("writing OSC message to stdout failed: %w", err)
 	}
 	return nil
 }

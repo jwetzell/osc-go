@@ -94,7 +94,7 @@ func send(host string, port int32, address string, args []string, types []rune, 
 		typedArg, err := osc.ArgFromStringAndType(arg, oscType)
 		if err != nil {
 
-			return fmt.Errorf("Error converting arg to typed arg: %w", err)
+			return fmt.Errorf("converting arg to typed arg failed: %w", err)
 		}
 		oscMessage.Args = append(oscMessage.Args, typedArg)
 
@@ -102,7 +102,7 @@ func send(host string, port int32, address string, args []string, types []rune, 
 
 	oscMessageBuffer, err := oscMessage.ToBytes()
 	if err != nil {
-		return fmt.Errorf("Error converting osc message to bytes: %w", err)
+		return fmt.Errorf("converting OSC message to bytes failed: %w", err)
 	}
 
 	outBuffer := bytes.NewBuffer(nil)
@@ -112,7 +112,7 @@ func send(host string, port int32, address string, args []string, types []rune, 
 
 		_, err := s.Write(oscMessageBuffer)
 		if err != nil {
-			return fmt.Errorf("Error writing SLIP encoded OSC message: %w", err)
+			return fmt.Errorf("writing SLIP encoded OSC message failed: %w", err)
 		}
 	} else {
 		if protocol == "tcp" {
@@ -124,19 +124,19 @@ func send(host string, port int32, address string, args []string, types []rune, 
 		}
 		_, err := outBuffer.Write(oscMessageBuffer)
 		if err != nil {
-			return fmt.Errorf("Error writing OSC message to buffer: %w", err)
+			return fmt.Errorf("writing OSC message to buffer failed: %w", err)
 		}
 	}
 
 	netAddress := net.JoinHostPort(host, fmt.Sprintf("%d", port))
 	conn, err := net.Dial(protocol, netAddress)
 	if err != nil {
-		return fmt.Errorf("Dial err: %w", err)
+		return fmt.Errorf("dialing %s failed: %w", netAddress, err)
 	}
 	defer conn.Close()
 
 	if _, err = conn.Write(outBuffer.Bytes()); err != nil {
-		return fmt.Errorf("Write err: %w", err)
+		return fmt.Errorf("writing to %s failed: %w", netAddress, err)
 	}
 	return nil
 }
